@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroServices — Gestion RH & Formation Hôtellerie-Restauration Genève</title>
+    <meta name="description" content="Experts en gestion des salaires et formation pour l'hôtellerie-restauration à Genève. 30 ans d'expérience, formateurs certifiés FSEA.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bordeaux: #722F37;
+            --color-bordeaux-dark: #5a252c;
+            --color-gold: #C9A227;
+            --color-gold-light: #D4AF37;
+            --color-cream: #FAF7F2;
+            --color-cream-dark: #F0EBE3;
+            --color-text: #2D2A26;
+            --color-text-light: #5C5752;
+            --color-white: #FFFFFF;
+            
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, sans-serif;
+            
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+            
+            --max-width: 1200px;
+            --border-radius: 4px;
+            
+            --shadow-sm: 0 2px 8px rgba(45, 42, 38, 0.08);
+            --shadow-md: 0 4px 20px rgba(45, 42, 38, 0.12);
+            --shadow-lg: 0 8px 40px rgba(45, 42, 38, 0.16);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background-color: var(--color-cream);
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        h4 { font-size: 1.25rem; }
+        
+        p { margin-bottom: 1rem; }
+        
+        a {
+            color: var(--color-bordeaux);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--color-gold);
+        }
+        
+        /* Layout */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        section {
+            padding: var(--space-xl) 0;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--color-bordeaux);
+            color: var(--color-white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-bordeaux-dark);
+            color: var(--color-white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-bordeaux);
+            border: 2px solid var(--color-bordeaux);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-bordeaux);
+            color: var(--color-white);
+        }
+        
+        /* ==================== HEADER ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--color-white);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem var(--space-md);
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-bordeaux);
+        }
+        
+        .logo span {
+            color: var(--color-gold);
+        }
+        
+        nav {
+            display: flex;
+            gap: var(--space-md);
+        }
+        
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--color-bordeaux);
+        }
+        
+        /* Mobile menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--color-bordeaux);
+            transition: all 0.3s ease;
+        }
+        
+        /* ==================== HERO ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-cream-dark) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23722F37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            transform: rotate(-15deg);
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--color-bordeaux);
+            color: var(--color-white);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border-radius: 2px;
+            margin-bottom: var(--space-md);
+        }
+        
+        .hero h1 {
+            margin-bottom: var(--space-md);
+            color: var(--color-text);
+        }
+        
+        .hero h1 span {
+            color: var(--color-bordeaux);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--space-lg);
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        
+        /* Decorative element */
+        .hero-decoration {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            border: 3px solid var(--color-gold);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+        
+        .hero-decoration::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            right: 50px;
+            bottom: 50px;
+            border: 2px solid var(--color-bordeaux);
+            border-radius: 50%;
+        }
+        
+        /* ==================== STATS ==================== */
+        .stats {
+            background: var(--color-bordeaux);
+            padding: var(--space-lg) 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            text-align: center;
+        }
+        
+        .stat-item {
+            color: var(--color-white);
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+        }
+        
+        /* ==================== SERVICES ==================== */
+        .services {
+            background: var(--color-white);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--space-lg);
+        }
+        
+        .section-header h2 {
+            margin-bottom: var(--space-sm);
+        }
+        
+        .section-header p {
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+        }
+        
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-gold);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+        }
+        
+        .service-card {
+            background: var(--color-cream);
+            padding: var(--space-md);
+            border-radius: var(--border-radius);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--color-gold);
+            transition: height 0.4s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-card:hover::before {
+            height: 100%;
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--color-bordeaux);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-sm);
+            font-size: 1.5rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--color-bordeaux);
+        }
+        
+        .service-card p {
+            color: var(--color-text-light);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .service-list {
+            list-style: none;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .service-list li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+        }
+        
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-gold);
+            font-weight: bold;
+        }
+        
+        /* ==================== ABOUT ==================== */
+        .about {
+            background: var(--color-cream);
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image-main {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--color-bordeaux) 0%, var(--color-bordeaux-dark) 100%);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-family: var(--font-display);
+            font-size: 8rem;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-image-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .about-badge-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .about-badge-text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-align: center;
+        }
+        
+        .about-content h2 {
+            margin-bottom: var(--space-md);
+        }
+        
+        .about-content p {
+            color: var(--color-text-light);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--color-white);
+            border: 1px solid var(--color-cream-dark);
+            border-radius: var(--border-radius);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .cert-badge::before {
+            content: '★';
+            color: var(--color-gold);
+        }
+        
+        /* ==================== QUOTE ==================== */
+        .quote-section {
+            background: linear-gradient(135deg, var(--color-bordeaux) 0%, var(--color-bordeaux-dark) 100%);
+            padding: var(--space-xl) 0;
+            text-align: center;
+        }
+        
+        .quote-section blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic;
+            color: var(--color-white);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 var(--space-lg);
+        }
+        
+        .quote-section blockquote::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 0;
+            font-size: 8rem;
+            color: var(--color-gold);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .quote-author {
+            margin-top: var(--space-md);
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+        
+        /* ==================== FORMATIONS ==================== */
+        .formations {
+            background: var(--color-white);
+        }
+        
+        .formation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+        
+        .formation-card {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--color-cream);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        
+        .formation-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .formation-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            line-height: 1;
+            opacity: 0.5;
+        }
+        
+        .formation-content h4 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-bordeaux);
+            margin-bottom: 0.5rem;
+        }
+        
+        .formation-content p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        
+        /* ==================== CONTACT ==================== */
+        .contact {
+            background: var(--color-cream);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: var(--space-xl);
+        }
+        
+        .contact-info h2 {
+            margin-bottom: var(--space-md);
+        }
+        
+        .contact-info p {
+            color: var(--color-text-light);
+            margin-bottom: var(--space-md);
+        }
+        
+        .contact-details {
+            list-style: none;
+        }
+        
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--color-cream-dark);
+        }
+        
+        .contact-details li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-bordeaux);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-form-wrapper {
+            background: var(--color-white);
+            padding: var(--space-lg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .contact-form-wrapper h3 {
+            margin-bottom: var(--space-md);
+            color: var(--color-bordeaux);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-sm);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--color-cream-dark);
+            border-radius: var(--border-radius);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+        }
+        
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--color-text);
+            color: var(--color-white);
+            padding: var(--space-lg) 0 var(--space-md);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .footer-brand .logo {
+            color: var(--color-white);
+            margin-bottom: var(--space-sm);
+            display: inline-block;
+        }
+        
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+        
+        .footer-links h4 {
+            color: var(--color-gold);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-gold);
+        }
+        
+        .footer-bottom {
+            padding-top: var(--space-md);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .about-image-main {
+                height: 350px;
+            }
+            
+            .hero-decoration {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-white);
+                flex-direction: column;
+                padding: var(--space-md);
+                gap: 0;
+                display: none;
+                box-shadow: var(--shadow-md);
+            }
+            
+            nav.active {
+                display: flex;
+            }
+            
+            nav a {
+                padding: var(--space-sm) 0;
+                border-bottom: 1px solid var(--color-cream-dark);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-md);
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .formation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: var(--space-sm);
+                text-align: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .hero-buttons .btn {
+                text-align: center;
+            }
+        }
+        
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+        
+        .service-card {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+        
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">Gastro<span>Services</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="main-nav">
+                <a href="#services">Services</a>
+                <a href="#about">À propos</a>
+                <a href="#formations">Formations</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">Genève • Suisse Romande</span>
+                <h1>Votre partenaire <span>RH & Formation</span> pour l'hôtellerie-restauration</h1>
+                <p class="hero-subtitle">Plus de 30 ans d'expérience au service des cafetiers, restaurateurs et hôteliers. Gestion des salaires, formations certifiantes et conseil personnalisé.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Demander un devis</a>
+                    <a href="#services" class="btn btn-secondary">Découvrir nos services</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-decoration"></div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Années d'expérience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2000</div>
+                    <div class="stat-label">Bulletins de paie / mois</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20</div>
+                    <div class="stat-label">Établissements gérés</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Conformité garantie</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Nos prestations</span>
+                <h2>Des services sur mesure pour votre établissement</h2>
+                <p>Concentrez-vous sur votre métier, nous nous occupons de l'administratif et de la formation de vos équipes.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>Gestion des salaires</h3>
+                    <p>Externalisez votre paie en toute sérénité avec un expert de la branche.</p>
+                    <ul class="service-list">
+                        <li>Bulletins conformes CCNT 2025</li>
+                        <li>Charges sociales (AVS, LPP, LAA...)</li>
+                        <li>Impôt à la source Genève</li>
+                        <li>Déclarations aux assurances</li>
+                        <li>Certificats de salaire</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Formation Patente</h3>
+                    <p>Préparez votre examen avec des formateurs certifiés FSEA de l'Institut des Cafetiers.</p>
+                    <ul class="service-list">
+                        <li>CCNT — Convention collective</li>
+                        <li>Hygiène HACCP</li>
+                        <li>Droit du travail suisse</li>
+                        <li>Comptabilité de base</li>
+                        <li>Législation LRDBHD</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Conseil & Accompagnement</h3>
+                    <p>Une équipe d'experts à vos côtés pour toutes vos questions RH et administratives.</p>
+                    <ul class="service-list">
+                        <li>Ouverture d'établissement</li>
+                        <li>Audit conformité CCNT</li>
+                        <li>Conseil contrats de travail</li>
+                        <li>Gestion des litiges</li>
+                        <li>Interface assurances sociales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="about-image-main">GS</div>
+                    <div class="about-badge">
+                        <span class="about-badge-number">30+</span>
+                        <span class="about-badge-text">ans dans<br>la branche</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-label">À propos</span>
+                    <h2>Notre équipe</h2>
+                    <p>Passionnés par les métiers de bouche depuis plus de 30 ans, nous avons débuté notre carrière sur le terrain — en cuisine, en salle, puis comme exploitants de restaurant, gérant des équipes jusqu'à 30 collaborateurs.</p>
+                    <p>Cette expérience nous a confrontés à toutes les réalités du métier : gestion du personnel, administration des salaires, respect des normes, formation des équipes. Nous avons décidé de mettre ce savoir-faire au service des autres professionnels de la branche.</p>
+                    <p>Aujourd'hui formateurs certifiés à l'Institut des Cafetiers de Genève et gestionnaires de paie pour une vingtaine d'établissements romands, nous accompagnons les cafetiers, restaurateurs et hôteliers dans leur quotidien administratif et leur montée en compétences.</p>
+                    
+                    <div class="certifications">
+                        <span class="cert-badge">Diplôme fédéral G2</span>
+                        <span class="cert-badge">Formateur FSEA</span>
+                        <span class="cert-badge">Certificat RH & Paie</span>
+                        <span class="cert-badge">Formateur HACCP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote-section">
+        <div class="container">
+            <blockquote>
+                La réussite d'un établissement repose sur des bases solides : une équipe bien formée, une gestion rigoureuse et le respect des règles. Notre rôle est de vous y aider.
+            </blockquote>
+            <p class="quote-author">— L'équipe GastroServices</p>
+        </div>
+    </section>
+
+    <!-- Formations -->
+    <section class="formations" id="formations">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Modules de formation</span>
+                <h2>Formations pour la patente genevoise</h2>
+                <p>Des cours pratiques orientés terrain, avec supports de révision complets et accompagnement personnalisé.</p>
+            </div>
+            
+            <div class="formation-grid">
+                <div class="formation-card">
+                    <span class="formation-number">01</span>
+                    <div class="formation-content">
+                        <h4>CCNT</h4>
+                        <p>Convention collective nationale : salaires minimaux, horaires, vacances, jours fériés, 13ème salaire, indemnités.</p>
+                    </div>
+                </div>
+                
+                <div class="formation-card">
+                    <span class="formation-number">02</span>
+                    <div class="formation-content">
+                        <h4>Hygiène HACCP</h4>
+                        <p>Autocontrôle, bonnes pratiques d'hygiène, traçabilité, gestion des allergènes, législation alimentaire.</p>
+                    </div>
+                </div>
+                
+                <div class="formation-card">
+                    <span class="formation-number">03</span>
+                    <div class="formation-content">
+                        <h4>Droit du travail</h4>
+                        <p>Contrats de travail, licenciements, protection des travailleurs, assurances sociales, impôt à la source.</p>
+                    </div>
+                </div>
+                
+                <div class="formation-card">
+                    <span class="formation-number">04</span>
+                    <div class="formation-content">
+                        <h4>Comptabilité</h4>
+                        <p>Gestion financière d'un établissement, calcul des coûts, marges, TVA, tenue des comptes.</p>
+                    </div>
+                </div>
+                
+                <div class="formation-card">
+                    <span class="formation-number">05</span>
+                    <div class="formation-content">
+                        <h4>Législation LRDBHD</h4>
+                        <p>Loi sur les établissements, service d'alcool, autorisation d'exploiter, responsabilités du patron.</p>
+                    </div>
+                </div>
+                
+                <div class="formation-card">
+                    <span class="formation-number">06</span>
+                    <div class="formation-content">
+                        <h4>Formation continue</h4>
+                        <p>Recyclage hygiène, mise à jour CCNT 2025, formations sur site pour vos équipes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-label">Contact</span>
+                    <h2>Parlons de votre projet</h2>
+                    <p>Une question sur la gestion de vos salaires ? Besoin d'un renseignement sur la patente genevoise ? Envie de former vos équipes ? Contactez-nous pour un premier échange sans engagement.</p>
+                    
+                    <ul class="contact-details">
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>Genève, Suisse</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📧</span>
+                            <span>contact@gastroservices.ch</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <span>+41 77 988 22 17</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">🕐</span>
+                            <span>Lun - Ven : 8h - 18h</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <h3>Envoyez-nous un message</h3>
+                    <form action="#" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nom complet *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Sujet</label>
+                                <select id="subject" name="subject">
+                                    <option value="">Choisir...</option>
+                                    <option value="salaires">Gestion des salaires</option>
+                                    <option value="formation">Formation patente</option>
+                                    <option value="conseil">Conseil / Accompagnement</option>
+                                    <option value="autre">Autre demande</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Votre message *</label>
+                            <textarea id="message" name="message" required placeholder="Décrivez votre besoin..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Gastro<span>Services</span></a>
+                    <p>Experts en gestion RH et formation pour l'hôtellerie-restauration à Genève. Plus de 30 ans d'expérience au service des professionnels de la branche.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Gestion des salaires</a></li>
+                        <li><a href="#formations">Formation patente</a></li>
+                        <li><a href="#services">Conseil RH</a></li>
+                        <li><a href="#contact">Devis gratuit</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#formations">Formations</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span>© 2025 GastroServices — Tous droits réservés</span>
+                <span>Basé à Genève 🇨🇭</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('main-nav').classList.toggle('active');
+        }
+        
+        // Close menu on link click (mobile)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('main-nav').classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(45, 42, 38, 0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 8px rgba(45, 42, 38, 0.08)';
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
